@@ -76,7 +76,7 @@ CATALOGO_PRODUCTOS = [
         "precio_anterior": None,
         "descuento": None,
         "etiqueta": None,
-        "destacado": False,
+        "destacado": True,
         "imagen": "images/webcam.jpg",
     },
     {
