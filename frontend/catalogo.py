@@ -12,7 +12,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 10,
         "etiqueta": "Oferta",
         "destacado": True,
-        "imagen": "images/laptop.jpg",
+        "imagen": "images/laptop.svg",
     },
     {
         "id": "audifonos-pulse-pro",
@@ -25,7 +25,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 17,
         "etiqueta": "Popular",
         "destacado": True,
-        "imagen": "images/headphones.jpg",
+        "imagen": "images/headphones.svg",
     },
     {
         "id": "monitor-vision-27",
@@ -38,7 +38,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": True,
-        "imagen": "images/monitor.jpg",
+        "imagen": "images/monitor.svg",
     },
     {
         "id": "teclado-studio",
@@ -51,7 +51,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 10,
         "etiqueta": None,
         "destacado": True,
-        "imagen": "images/keyboard.jpg",
+        "imagen": "images/keyboard.svg",
     },
     {
         "id": "mouse-precision",
@@ -64,7 +64,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": "Nuevo",
         "destacado": True,
-        "imagen": "images/mouse.jpg",
+        "imagen": "images/mouse.svg",
     },
     {
         "id": "camara-web-hd",
@@ -77,7 +77,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/webcam.jpg",
+        "imagen": "images/webcam.svg",
     },
     {
         "id": "altavoz-mini",
@@ -90,7 +90,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": 13,
         "etiqueta": "Oferta",
         "destacado": False,
-        "imagen": "images/speaker.jpg",
+        "imagen": "images/speaker.svg",
     },
     {
         "id": "disco-solido-pro",
@@ -103,7 +103,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/ssd.jpg",
+        "imagen": "images/ssd.svg",
     },
     {
         "id": "soporte-monitor",
@@ -116,7 +116,7 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/monitor.jpg",
+        "imagen": "images/monitor_stand.svg",
     },
     {
         "id": "hub-usb",
@@ -129,6 +129,6 @@ CATALOGO_PRODUCTOS = [
         "descuento": None,
         "etiqueta": None,
         "destacado": False,
-        "imagen": "images/hub.jpg",
+        "imagen": "images/hub.svg",
     },
 ]

@@ -397,7 +397,7 @@ def main(page: ft.Page) -> None:
         run_spacing=8,
     )
 
-    products = ft.ResponsiveRow(
+    highlighted_products = ft.Row(
         controls=[
             ft.Container(
                 content=_product_card(
@@ -407,14 +407,54 @@ def main(page: ft.Page) -> None:
                         product,
                     ),
                 ),
-                col={"xs": 12, "sm": 6, "lg": 3},
+                width=260,
             )
             for product in CATALOGO_PRODUCTOS
+            if product["destacado"]
         ],
-        columns=12,
+        scroll=ft.ScrollMode.AUTO,
         spacing=14,
-        run_spacing=14,
     )
+
+    categories_list = []
+    for category in ["Computadoras", "Audio", "Monitores", "Accesorios"]:
+        category_products = [
+            product
+            for product in CATALOGO_PRODUCTOS
+            if product["categoria"] == category
+        ]
+        if not category_products:
+            continue
+        categories_list.append(
+            ft.Text(
+                category,
+                color=COLORS["text"],
+                size=20,
+                weight=ft.FontWeight.BOLD,
+            )
+        )
+        categories_list.append(
+            ft.ResponsiveRow(
+                controls=[
+                    ft.Container(
+                        content=_product_card(
+                            product,
+                            on_select=lambda event, product=product: _show_product_details(
+                                page,
+                                product,
+                            ),
+                        ),
+                        col={"xs": 12, "sm": 6, "lg": 3},
+                    )
+                    for product in category_products
+                ],
+                columns=12,
+                spacing=14,
+                run_spacing=14,
+            )
+        )
+
+    products = ft.Column(controls=categories_list, spacing=16)
 
     content = ft.Column(
         controls=[
@@ -422,6 +462,13 @@ def main(page: ft.Page) -> None:
             hero,
             catalog_header,
             categories,
+            ft.Text(
+                "Destacados",
+                color=COLORS["text"],
+                size=20,
+                weight=ft.FontWeight.BOLD,
+            ),
+            highlighted_products,
             products,
             ft.Text(
                 "Seleccione un producto para ver su descripción y características.",
