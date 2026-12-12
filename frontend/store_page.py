@@ -414,6 +414,26 @@ def main(page: ft.Page) -> None:
         ],
         scroll=ft.ScrollMode.AUTO,
         spacing=14,
+        expand=True,
+    )
+
+    # Flechas de navegacion del carrusel (modifica iconos/tamanio aqui).
+    carousel = ft.Row(
+        controls=[
+            ft.IconButton(
+                icon=ft.Icons.CHEVRON_LEFT,
+                icon_color=COLORS["text"],
+                on_click=lambda e: highlighted_products.scroll_to(delta=-260, duration=300),
+            ),
+            highlighted_products,
+            ft.IconButton(
+                icon=ft.Icons.CHEVRON_RIGHT,
+                icon_color=COLORS["text"],
+                on_click=lambda e: highlighted_products.scroll_to(delta=260, duration=300),
+            ),
+        ],
+        vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        spacing=8,
     )
 
     categories_list = []
@@ -468,7 +488,7 @@ def main(page: ft.Page) -> None:
                 size=20,
                 weight=ft.FontWeight.BOLD,
             ),
-            highlighted_products,
+            carousel,
             products,
             ft.Text(
                 "Seleccione un producto para ver su descripción y características.",
@@ -477,7 +497,8 @@ def main(page: ft.Page) -> None:
             ),
         ],
         spacing=20,
-        width=1100,
+        width=None,
+        expand=True,
     )
 
     page.add(content)
