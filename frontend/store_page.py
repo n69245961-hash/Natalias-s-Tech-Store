@@ -475,50 +475,53 @@ def _agregar_al_carrito(page: ft.Page, producto_id: str) -> None:
         _mostrar_mensaje(page, resultado["mensaje"])
 
 
-def _all_products_section(page: ft.Page) -> list[ft.Control]:
-    """Construye la sección 'Todos los productos' con una cuadrícula responsiva."""
-    products = CATALOGO_PRODUCTOS
-    controls = [
-        ft.Text(
-            "Todos los productos",
-            color=COLORS["text"],
-            size=20,
-            weight=ft.FontWeight.BOLD,
-        )
+def _filter_products(query: str) -> list[dict[str, object]]:
+    """Filtra productos por nombre, categoría o descripción (sin distinguir mayúsculas)."""
+    normalized_query = query.strip().lower()
+    if not normalized_query:
+        return []
+    return [
+        product
+        for product in CATALOGO_PRODUCTOS
+        if normalized_query in str(product["nombre"]).lower()
+        or normalized_query in str(product["categoria"]).lower()
+        or normalized_query in str(product["descripcion"]).lower()
     ]
+
+
+def _build_products_grid(
+    page: ft.Page,
+    products: list[dict[str, object]],
+    empty_message: str,
+) -> ft.Control:
+    """Construye una cuadrícula responsiva de productos o un mensaje vacío."""
     if not products:
-        controls.append(
-            ft.Text(
-                "No hay productos disponibles.",
-                color=COLORS["muted"],
-                size=14,
-            )
+        return ft.Text(
+            empty_message,
+            color=COLORS["muted"],
+            size=14,
         )
-        return controls
-    controls.append(
-        ft.ResponsiveRow(
-            controls=[
-                ft.Container(
-                    content=_product_card(
+    return ft.ResponsiveRow(
+        controls=[
+            ft.Container(
+                content=_product_card(
+                    product,
+                    on_select=lambda event, product=product: _show_product_details(
+                        page,
                         product,
-                        on_select=lambda event, product=product: _show_product_details(
-                            page,
-                            product,
-                        ),
-                        on_add_to_cart=lambda event, product=product: _agregar_al_carrito(
-                            page, product["id"]
-                        ),
                     ),
-                    col={"xs": 12, "sm": 6, "md": 4, "lg": 3},
-                )
-                for product in products
-            ],
-            columns=12,
-            spacing=14,
-            run_spacing=14,
-        )
+                    on_add_to_cart=lambda event, product=product: _agregar_al_carrito(
+                        page, product["id"]
+                    ),
+                ),
+                col={"xs": 12, "sm": 6, "md": 4, "lg": 3},
+            )
+            for product in products
+        ],
+        columns=12,
+        spacing=14,
+        run_spacing=14,
     )
-    return controls
 
 
 def main(page: ft.Page) -> None:
@@ -527,6 +530,49 @@ def main(page: ft.Page) -> None:
     page.padding = 20
     page.scroll = ft.ScrollMode.AUTO
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
+
+    # Texto guía del buscador (puedes cambiarlo manualmente).
+    search_placeholder = "Buscar productos"
+    # Mensaje cuando no hay coincidencias (puedes cambiarlo manualmente).
+    no_results_message = "No se encontraron productos para tu búsqueda."
+
+    search_results_container = ft.Container(visible=False)
+
+    def handle_search_change(event: ft.ControlEvent) -> None:
+        """Filtra productos mientras el usuario escribe en el buscador."""
+        query = (event.control.value or "").strip()
+        filtered_products = _filter_products(query)
+        search_results_container.content = (
+            ft.Column(
+                controls=[
+                    ft.Text(
+                        "Resultados de búsqueda",
+                        color=COLORS["text"],
+                        size=20,
+                        weight=ft.FontWeight.BOLD,
+                    ),
+                    _build_products_grid(page, filtered_products, no_results_message),
+                ],
+                spacing=10,
+            )
+            if query
+            else None
+        )
+        search_results_container.visible = bool(query)
+        page.update()
+
+    search_field = ft.TextField(
+        hint_text=search_placeholder,
+        prefix_icon=ft.Icons.SEARCH,
+        height=46,
+        text_size=13,
+        filled=True,
+        fill_color=COLORS["surface"],
+        border_color=COLORS["line"],
+        border_radius=10,
+        color=COLORS["text"],
+        on_change=handle_search_change,
+    )
 
     header = ft.ResponsiveRow(
         controls=[
@@ -559,17 +605,7 @@ def main(page: ft.Page) -> None:
                 col={"xs": 6, "md": 2},
             ),
             ft.Container(
-                content=ft.TextField(
-                    hint_text="Buscar productos",
-                    prefix_icon=ft.Icons.SEARCH,
-                    read_only=True,
-                    height=46,
-                    text_size=13,
-                    filled=True,
-                    fill_color=COLORS["surface"],
-                    border_color=COLORS["line"],
-                    border_radius=10,
-                ),
+                content=search_field,
                 col={"xs": 12, "md": 5},
             ),
             ft.Container(
@@ -823,6 +859,7 @@ def main(page: ft.Page) -> None:
         controls=[
             header,
             hero,
+            search_results_container,
             catalog_header,
             categories,
             ft.Text(
