@@ -443,7 +443,7 @@ def _construir_dialogo_carrito(page: ft.Page) -> ft.AlertDialog:
     return dialog_carrito
 
 
-badge_contador = ft.Text("0", color=COLORS["text"], size=12, weight=ft.FontWeight.BOLD)
+badge_contador = ft.Text("0", color=COLORS["background"], size=12, weight=ft.FontWeight.BOLD)
 
 
 def _abrir_carrito(page: ft.Page) -> None:
@@ -598,7 +598,6 @@ def main(page: ft.Page) -> None:
                                     ft.Container(
                                         content=badge_contador,
                                         bgcolor=COLORS["pink"],
-                                        color=COLORS["background"],
                                         border_radius=10,
                                         padding=ft.Padding.all(2),
                                         alignment=ft.Alignment(0.85, 0.15),
